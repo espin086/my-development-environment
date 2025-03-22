@@ -1,3 +1,3 @@
-# ohmy-zsh-plugins
+# my-development environments
 
-For instructions watch this video: https://www.udemy.com/course/setting-up-the-linux-terminal-for-software-development/learn/lecture/36452072#overview
+This is a private repo for my development environment settings.

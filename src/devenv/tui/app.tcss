@@ -1,0 +1,170 @@
+/* Look and feel for every screen. Colors come from theme.py as $variables: no hex here.
+   Spacing is in cells: 1 inside a control, 1 2 inside a card, 1 between cards. */
+
+Screen {
+    background: $background;
+    color: $foreground;
+}
+
+#page {
+    align: center top;
+    padding: 1 2 0 2;
+}
+
+/* A short terminal drops the hero; the header already names the app. */
+Screen.-short #hero {
+    display: none;
+}
+
+/* The hero names the app. One per screen. */
+#hero {
+    width: 100%;
+    max-width: 76;
+    height: auto;
+    padding: 1 2;
+    margin-bottom: 1;
+    background: $surface;
+    border-left: outer $primary;
+}
+
+#hero-title {
+    color: $primary;
+    text-style: bold;
+}
+
+#hero-tagline {
+    color: $text-muted;
+}
+
+/* A card is the unit of layout: a rounded border, a title on the border, padding 1 2. */
+.card {
+    width: 100%;
+    max-width: 76;
+    height: auto;
+    padding: 1 2;
+    margin-bottom: 1;
+    background: $surface;
+    border: round $border-blurred;
+    border-title-color: $text-muted;
+    border-title-style: bold;
+    border-subtitle-color: $text-muted;
+}
+
+.card:focus-within {
+    border: round $border;
+    border-title-color: $primary;
+}
+
+/* One row per component. The state class on the row colors the status only. */
+/* The card fills the page and the list scrolls inside it, under the buttons, so the
+   actions never leave the screen. */
+#components {
+    height: 1fr;
+    min-height: 9;
+}
+
+#list {
+    height: 1fr;
+    background: $surface;
+    scrollbar-size-vertical: 1;
+}
+
+/* Focus is shown by the card border, so the list keeps the card's own layer. */
+#list:focus {
+    background-tint: $foreground 0%;
+}
+
+ComponentRow {
+    layout: horizontal;
+    height: auto;
+    background: $surface;
+}
+
+/* The cursor is a raised row, not a color block, so the status colors stay readable. */
+#list > ComponentRow.-highlight,
+#list:focus > ComponentRow.-highlight {
+    color: $foreground;
+    background: $panel;
+    text-style: bold;
+}
+
+ComponentRow .status {
+    width: 15;
+    text-style: bold;
+}
+
+ComponentRow .name {
+    width: 18;
+}
+
+ComponentRow .detail {
+    width: 1fr;
+    height: auto;
+    color: $text-muted;
+}
+
+ComponentRow.-ok .status {
+    color: $success;
+}
+
+ComponentRow.-partial .status {
+    color: $warning;
+}
+
+ComponentRow.-missing .status {
+    color: $error;
+}
+
+.actions {
+    height: auto;
+    margin-bottom: 1;
+}
+
+.actions Button {
+    min-width: 0;
+    margin-right: 1;
+}
+
+/* The result stays on screen under the page, so an install's outcome is never scrolled away.
+   State colors carry meaning only: a result is success, a refusal is error. */
+#status {
+    height: auto;
+    max-height: 50%;
+    align: center top;
+    padding: 0 2;
+}
+
+#result {
+    margin-bottom: 0;
+    color: $text-muted;
+}
+
+#result.-ok {
+    color: $success;
+    border: round $success;
+    border-title-color: $success;
+    text-style: bold;
+}
+
+#result.-error {
+    color: $error;
+    border: round $error;
+    border-title-color: $error;
+}
+
+HelpScreen {
+    align: center middle;
+    background: $background 70%;
+}
+
+#help {
+    width: 64;
+    max-width: 90%;
+    height: auto;
+    padding: 1 2;
+    background: $panel;
+    border: round $border;
+    border-title-color: $primary;
+    border-title-style: bold;
+    border-subtitle-color: $text-muted;
+}

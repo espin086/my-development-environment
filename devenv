@@ -1,0 +1,18 @@
+#!/usr/bin/env bash
+# Open the devenv terminal UI, or run a devenv command: ./devenv doctor, ./devenv install --all.
+# Needs nothing installed first: uv is fetched if missing, and uv brings its own Python.
+set -euo pipefail
+
+REPO_ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+export PATH="$HOME/.local/bin:$PATH"
+
+if ! command -v uv >/dev/null 2>&1; then
+  echo "Installing uv (https://docs.astral.sh/uv/)..."
+  curl -LsSf https://astral.sh/uv/install.sh | sh
+fi
+
+if [[ $# -eq 0 ]]; then
+  set -- tui
+fi
+
+exec uv run --quiet --no-dev --project "$REPO_ROOT" devenv "$@"

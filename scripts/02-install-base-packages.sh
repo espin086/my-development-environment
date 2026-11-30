@@ -22,7 +22,8 @@ brew_install_formulae \
   node \
   pyenv \
   pyenv-virtualenv \
-  pipx
+  pipx \
+  tmux
 
 log "Ensuring pipx path is configured..."
 pipx ensurepath >/dev/null || true

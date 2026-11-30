@@ -9,7 +9,8 @@ require_macos
 
 REPO_ROOT="$(cd "$SCRIPT_DIR/.." && pwd)"
 
-backup_and_symlink "$REPO_ROOT/jj-zshrc" "$HOME/.zshrc"
+backup_and_symlink "$REPO_ROOT/zsh/zshrc" "$HOME/.zshrc"
+backup_and_symlink "$REPO_ROOT/tmux/tmux.conf" "$HOME/.tmux.conf"
 
 log "Dotfiles linked."
 log "Restart your terminal or run: exec zsh"

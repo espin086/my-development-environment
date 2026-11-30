@@ -12,6 +12,8 @@ steps=(
   "06-install-codex-cli.sh"
   "07-install-claude-cli.sh"
   "08-link-dotfiles.sh"
+  "09-install-tmux-plugins.sh"
+  "10-install-iterm2.sh"
 )
 
 for step in "${steps[@]}"; do

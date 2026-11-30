@@ -1,0 +1,23 @@
+{
+  "Profiles": [
+    {
+      "Name": "Dev",
+      "Guid": "6F2C1B7E-3A4D-4E8B-9C51-0D7A2E9B4F10",
+      "Terminal Type": "xterm-256color",
+      "Columns": 140,
+      "Rows": 40,
+      "Unlimited Scrollback": false,
+      "Scrollback Lines": 50000,
+      "Custom Directory": "Recycle",
+      "Option Key Sends": 2,
+      "Right Option Key Sends": 0,
+      "Mouse Reporting": true,
+      "Silence Bell": true,
+      "Visual Bell": false,
+      "Flashing Bell": false,
+      "Blinking Cursor": false,
+      "Close Sessions On End": true,
+      "Prompt Before Closing 2": 0
+    }
+  ]
+}

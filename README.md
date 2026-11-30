@@ -1,13 +1,13 @@
 # My Development Environment
 
-Shell, tmux and editor configuration, plus a repeatable macOS bootstrap.
+Shell, tmux and iTerm2 configuration, plus a repeatable macOS bootstrap.
 
 ## Layout
 
 ```
 zsh/zshrc          Oh My Zsh config, linked to ~/.zshrc
 tmux/tmux.conf     tmux config, linked to ~/.tmux.conf
-cursor/            Cursor AI rules (paste into Cursor settings)
+iterm2/profile.json iTerm2 "Dev" profile, linked into iTerm2's DynamicProfiles folder
 scripts/           Numbered macOS setup scripts and shared helpers (lib.sh)
 ```
 
@@ -32,6 +32,7 @@ Then restart your terminal (or run `exec zsh`).
 | 7 | `07-install-claude-cli.sh` | Anthropic Claude Code CLI (`npm install -g @anthropic-ai/claude-code`) |
 | 8 | `08-link-dotfiles.sh` | Symlinks `zsh/zshrc` and `tmux/tmux.conf` into `$HOME` |
 | 9 | `09-install-tmux-plugins.sh` | TPM and the tmux plugins listed in `tmux/tmux.conf` |
+| 10 | `10-install-iterm2.sh` | iTerm2, plus the "Dev" profile from `iterm2/profile.json` |
 
 Each script can also be run on its own, in order.
 
@@ -53,6 +54,19 @@ with the mouse copies it to the macOS clipboard.
 
 Sessions are saved every 15 minutes and restored when tmux starts
 (`tmux-resurrect` + `tmux-continuum`), so they survive a reboot.
+
+## iTerm2
+
+`iterm2/profile.json` is an iTerm2 [dynamic profile](https://iterm2.com/documentation-dynamic-profiles.html)
+named "Dev". Edits to the file show up in iTerm2 immediately. It sets:
+
+- Left Option key sends `Esc+`, so the `Alt` + arrow tmux bindings work (right Option still types special characters)
+- 50,000 lines of scrollback, and new tabs open in the previous tab's directory
+- `xterm-256color`, mouse reporting on, bell silenced, 140x40 window
+
+Font and colors are inherited from iTerm2's default profile. The script makes
+"Dev" the default profile if iTerm2 is closed when it runs; otherwise use
+Settings > Profiles > Dev > Other Actions > Set as Default.
 
 ## Notes
 

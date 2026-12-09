@@ -15,9 +15,9 @@ A new Mac, or a machine that drifted, takes an afternoon of installing tools, co
 
 | You want to | my-development-environment gives you |
 |---|---|
-| Set up a new Mac | `./devenv install --all` installs ten components in order: Homebrew, base packages, Python tools, Oh My Zsh, zsh plugins, the Codex and Claude Code CLIs, linked dotfiles, tmux plugins and iTerm2 |
+| Set up a new Mac | One command installs ten components in order: Homebrew, base packages, Python tools, Oh My Zsh, zsh plugins, the Codex and Claude Code CLIs, linked dotfiles, tmux plugins and iTerm2 |
 | See what is missing | A checklist, in a terminal app or on the command line, with the fix next to each gap |
-| Install only one piece | `./devenv install <id>`, or run any numbered script on its own |
+| Install only one piece | Install a single component by its id, or run any numbered script on its own |
 | Use one shell setup everywhere | A zsh config with autosuggestions and syntax highlighting, and a tmux config with mouse support, split keys and sessions that survive a reboot |
 | Start from a good terminal | An iTerm2 "Dev" profile with 50,000 lines of scrollback, and Option keys that work with the tmux bindings |
 | Run it again safely | Scripts skip what is installed, and existing dotfiles are backed up before they are linked |
@@ -52,16 +52,23 @@ The check on the command line (`./devenv doctor`), run on a laptop with the dotf
 ```bash
 git clone https://github.com/espin086/my-development-environment.git
 cd my-development-environment
-./devenv            # opens the terminal app; the launcher fetches uv if it is missing
-./devenv install --all   # or install everything without the UI
-exec zsh            # reload the shell
 ```
+
+Then pick one way to install:
+
+```bash
+./devenv                 # terminal app: opens a checklist and installs from it
+./devenv install --all   # or without the UI: installs every missing component
+```
+
+The launcher fetches uv if it is missing. When the install finishes, reload the shell with `exec zsh`.
 
 ## How it works
 
 Each setup step is a numbered shell script in `scripts/`. A small Python package, `devenv`, knows the ten components, checks the machine for each one and runs the matching script. The command line and the terminal app are two thin front ends over the same checks. `scripts/setup-macos.sh` runs all the scripts without Python.
 
 **Built with**
+
 ![Python](https://img.shields.io/badge/Python-3776AB?logo=python&logoColor=white)
 ![uv](https://img.shields.io/badge/uv-DE5FE9?logo=uv&logoColor=white)
 ![Typer](https://img.shields.io/badge/Typer-000000?logo=typer&logoColor=white)
@@ -93,7 +100,7 @@ tests/              Unit, CLI, headless UI and architecture tests
 
 ### Install options
 
-The launcher needs nothing installed first: it fetches [uv](https://docs.astral.sh/uv/) if it is missing, and uv brings its own Python. To install everything without the UI, run `./devenv install --all` or the plain script `./scripts/setup-macos.sh`. Then restart your terminal (or run `exec zsh`).
+The launcher needs nothing installed first: it fetches [uv](https://docs.astral.sh/uv/) if it is missing, and uv brings its own Python. To install without Python, run the plain script `./scripts/setup-macos.sh`; the install command is under Get started.
 
 ### Terminal UI
 
